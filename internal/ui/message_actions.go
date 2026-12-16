@@ -18,7 +18,7 @@ import (
 // places each group's avatar over the row gutter.
 const (
 	messageRowPadLeft      = core.Points(20)
-	messageRowPadTop       = core.Points(8)
+	messageRowPadTop       = core.Points(20)
 	messageRowPadBottom    = core.Points(2)
 	messageAvatarSize      = core.Points(36)
 	messageAvatarMarginTop = core.Points(2)

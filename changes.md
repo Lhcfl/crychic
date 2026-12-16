@@ -17,3 +17,9 @@
   - `internal/ui/composer_translation.go`
   - `internal/ui/composer_translation_test.go`
 - 说明：草稿为空时隐藏输入框的翻译按钮，并补充了对应测试。
+
+### fix(ui): increase spacing between message groups
+
+- 涉及文件：
+  - `internal/ui/message_actions.go`
+- 说明：将非紧凑消息行（新发言人、回复等分组头）的上内边距从 8pt 增大到 20pt，使不同人消息之间有明显间隔，同一人连续消息的紧凑间距保持不变。
