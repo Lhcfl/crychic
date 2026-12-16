@@ -170,9 +170,20 @@ func TestComposerDraftTranslationFallbackCancelAndTypingGuard(t *testing.T) {
 	}
 	app, ui, translator, _ := newDraftTranslationTestApp(t, room, prefs)
 
+	// The translate button is hidden while there is no draft text.
+	if ui.Exists("id:composer-translate-button") {
+		t.Fatal("composer translate button visible with empty draft")
+	}
+	app.composer.text.Set("   ")
+	ui.Settle()
+	if ui.Exists("id:composer-translate-button") {
+		t.Fatal("composer translate button visible with whitespace draft")
+	}
+
 	// With room SourceLanguage set and SendTargetLanguage unset, left-click translates to ja directly.
 	app.composer.text.Set("明天见")
 	ui.Settle()
+	ui.Find("id:composer-translate-button")
 	ui.Press("id:composer-translate-button")
 	ui.Settle()
 	select {

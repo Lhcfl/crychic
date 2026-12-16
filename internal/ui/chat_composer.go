@@ -31,6 +31,11 @@ func (a *App) chatComposer(cx *core.Scope, cs *composerState, currentRoom func()
 	cx.Effect(updateHeight)
 	emojiPickerOpen := core.NewSignal(cx, false)
 	translateMenuOpen := core.NewSignal(cx, false)
+	cx.Effect(func() {
+		if strings.TrimSpace(cs.text.Get()) == "" && translateMenuOpen.GetUntracked() {
+			translateMenuOpen.Set(false)
+		}
+	})
 	cx.Cleanup(cs.cancelDraftTranslation)
 	isFileDragging := func() bool { return a.fileDragOver != nil && a.fileDragOver.Get() }
 	cx.Effect(func() {

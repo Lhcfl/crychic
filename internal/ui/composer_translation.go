@@ -269,6 +269,9 @@ func (a *App) triggerComposerTranslate(cx *core.Scope, cs *composerState, menuOp
 	if a.translationPrefs == nil || !a.translationPrefs.GetUntracked().Enabled {
 		return
 	}
+	if strings.TrimSpace(cs.text.GetUntracked()) == "" {
+		return
+	}
 	if cs.translating.GetUntracked() {
 		cs.cancelDraftTranslation()
 		return
@@ -351,7 +354,10 @@ func (a *App) composerTranslateButton(cx *core.Scope, cs *composerState, menuOpe
 	}
 
 	return core.Show{
-		When: func() bool { return a.translationPrefs != nil && a.translationPrefs.Get().Enabled },
+		When: func() bool {
+			return a.translationPrefs != nil && a.translationPrefs.Get().Enabled &&
+				strings.TrimSpace(cs.text.Get()) != ""
+		},
 		Then: func(btnCx *core.Scope) core.Node {
 			menu := a.adwDropdownMenu(
 				core.Style{FlexShrink: core.NoShrink},
